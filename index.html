@@ -110,7 +110,6 @@ footer .brand span.m{width:34px;height:34px}
   </symbol>
 </svg>
 
-<div class="draft">Draft preview. Item names, prices and the About text are stand-ins until Sabrina's photos and words go in.</div>
 
 <header class="band hero" id="top">
   <div class="wrap">
@@ -233,7 +232,7 @@ const pot=(key,cx,base,s,glaze,ink,sw,speck)=>{
   return o;
 };
 // Address of the shop function that reads Sabrina's Square items. Empty shows the stand-in pieces.
-const SHOP_API=location.hostname==='localhost'?'http://localhost:8787':'';
+const SHOP_API=location.hostname==='localhost'?'http://localhost:8787':'https://sabrinas-ceramics-shop.ryan-lingle.workers.dev';
 const STANDIN=[
   {k:'mug',g:'blue',sp:1,n:'Cobalt mug',d:'Deep blue glaze over speckled stoneware, holds about 12 oz',c:3200},
   {k:'bowl',g:'honey',sp:0,n:'Serving bowl',d:'Honey glaze that pools darker in the center',c:4800},
