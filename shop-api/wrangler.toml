@@ -1,0 +1,10 @@
+name = "sabrinas-ceramics-shop"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# The Square access token is a secret, never a var: `wrangler secret put SQUARE_ACCESS_TOKEN`.
+[vars]
+SQUARE_ENV = "production"
+SITE_URL = "https://sabrinasceramics.com"
+ALLOWED_ORIGINS = "https://sabrinasceramics.com,https://www.sabrinasceramics.com,https://ryan-lingle.github.io,http://localhost:8000"
+SHIPPING_FEE_CENTS = "0"

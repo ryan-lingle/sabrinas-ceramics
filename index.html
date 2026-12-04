@@ -59,6 +59,10 @@ nav ul a:hover,nav ul a:focus-visible{border-color:var(--ink)}
 .card .price{font-weight:600;font-size:18px;white-space:nowrap}
 .card .glz{grid-column:1/-1;color:var(--soft);font-size:15px}
 .card .sold{color:var(--clay);font-weight:600}
+.pot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .buy{grid-column:1/-1;justify-self:start;margin-top:12px;min-height:44px}
+.card .buy:disabled{opacity:.6;cursor:default;transform:none}
+.grid .empty{grid-column:1/-1;margin:0;color:var(--soft)}
 #about{background:var(--clay);color:var(--onclay)}
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
 .about .m{width:min(100%,340px);aspect-ratio:1;margin-inline:auto;color:var(--onclay)}
@@ -140,9 +144,8 @@ footer .brand span.m{width:34px;height:34px}
     <div class="head">
       <div>
         <h2>In the shop</h2>
-        <p>Every piece is one of a kind. When it's gone, it's gone.</p>
+        <p id="shopnote">Every piece is one of a kind. When it's gone, it's gone.</p>
       </div>
-      <a class="btn solid" href="#shop">Shop all on Square</a>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -238,17 +241,27 @@ const drawShelf=()=>{
   items.forEach(([k,g,sp],i)=>{const w=widths[i]*s,cx=x+(P[k].handle?(w-34*s)/2:w/2);o+=pot(k,cx,base,s,G[g],ink,2.5,sp);x+=w+gap});
   shelfEl.innerHTML=`<svg xmlns="${NS}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${o}</svg>`;
 };
-const ITEMS=[
-  {k:'mug',g:'blue',sp:1,n:'Cobalt mug',d:'Deep blue glaze over speckled stoneware, holds about 12 oz',p:32},
-  {k:'bowl',g:'honey',sp:0,n:'Serving bowl',d:'Honey glaze that pools darker in the center',p:48},
-  {k:'bud',g:'celadon',sp:0,n:'Bud vase',d:'Soft celadon green, sized for a few stems',p:28},
-  {k:'jar',g:'white',sp:1,n:'Lidded jar',d:'Satin white with an unglazed foot',p:54,sold:1},
-  {k:'tall',g:'iron',sp:0,n:'Tall vase',d:'Iron red that breaks to brown on the edges',p:64},
-  {k:'cup',g:'black',sp:1,n:'Tumbler',d:'Matte black, no handle, fits in one hand',p:24}
+// Address of the shop function that reads Sabrina's Square items. Empty shows the stand-in pieces.
+const SHOP_API='';
+const STANDIN=[
+  {k:'mug',g:'blue',sp:1,n:'Cobalt mug',d:'Deep blue glaze over speckled stoneware, holds about 12 oz',c:3200},
+  {k:'bowl',g:'honey',sp:0,n:'Serving bowl',d:'Honey glaze that pools darker in the center',c:4800},
+  {k:'bud',g:'celadon',sp:0,n:'Bud vase',d:'Soft celadon green, sized for a few stems',c:2800},
+  {k:'jar',g:'white',sp:1,n:'Lidded jar',d:'Satin white with an unglazed foot',c:5400,sold:1},
+  {k:'tall',g:'iron',sp:0,n:'Tall vase',d:'Iron red that breaks to brown on the edges',c:6400},
+  {k:'cup',g:'black',sp:1,n:'Tumbler',d:'Matte black, no handle, fits in one hand',c:2400}
 ];
+let ITEMS=SHOP_API?null:STANDIN;
+const KEYS=Object.keys(P),GLZ=Object.keys(G);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=c=>'$'+(c%100?(c/100).toFixed(2):c/100);
 const grid=document.getElementById('grid');
-grid.innerHTML=ITEMS.map((it,i)=>`<article class="card"><div class="pot" data-i="${i}"></div><div class="info"><h3>${it.n}</h3><span class="price">${it.sold?'<span class="sold">Sold</span>':'$'+it.p}</span><span class="glz">${it.d}</span></div></article>`).join('');
-const drawCards=()=>{const ink=css('--ink');grid.querySelectorAll('.pot').forEach(el=>{const it=ITEMS[+el.dataset.i],v=P[it.k],W=el.clientWidth,H=el.clientHeight,base=H-30;const w=Math.max(...v.pts.map(p=>p[0]))*2+(v.handle?34:0);const s=Math.min((H-64)/(v.h+(v.lid?22:0)),(W-60)/w,1.4);seed=11+ +el.dataset.i;const cx=W/2-(v.handle?17*s:0);el.innerHTML=`<svg xmlns="${NS}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="${W*.18}" y1="${base}" x2="${W*.82}" y2="${base}" stroke="${css('--line')}" stroke-width="2"/>${pot(it.k,cx,base,s,G[it.g],ink,2.5,it.sp)}</svg>`})};
+const renderGrid=()=>{
+  if(!ITEMS||!ITEMS.length){grid.innerHTML=`<p class="empty">${ITEMS?'New pieces are on the way. Check back soon.':'Loading the shop…'}</p>`;return}
+  grid.innerHTML=ITEMS.map((it,i)=>`<article class="card"><div class="pot" data-i="${i}">${it.img?`<img src="${esc(it.img)}" alt="${esc(it.n)}" loading="lazy">`:''}</div><div class="info"><h3>${esc(it.n)}</h3><span class="price">${it.sold?'<span class="sold">Sold</span>':money(it.c)}</span><span class="glz">${esc(it.d||'')}</span>${it.id&&!it.sold?`<button class="btn solid buy" type="button" data-id="${esc(it.id)}">Buy</button>`:''}</div></article>`).join('');
+  drawCards();
+};
+const drawCards=()=>{const ink=css('--ink');grid.querySelectorAll('.pot').forEach(el=>{const it=ITEMS[+el.dataset.i];if(it.img)return;const v=P[it.k],W=el.clientWidth,H=el.clientHeight,base=H-30;const w=Math.max(...v.pts.map(p=>p[0]))*2+(v.handle?34:0);const s=Math.min((H-64)/(v.h+(v.lid?22:0)),(W-60)/w,1.4);seed=11+ +el.dataset.i;const cx=W/2-(v.handle?17*s:0);el.innerHTML=`<svg xmlns="${NS}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="${W*.18}" y1="${base}" x2="${W*.82}" y2="${base}" stroke="${css('--line')}" stroke-width="2"/>${pot(it.k,cx,base,s,G[it.g],ink,2.5,it.sp)}</svg>`})};
 const STEPS=[
   ['Wedge','Clay is kneaded by hand to push out air bubbles that could crack in the kiln.','M8 22c4-10 12-12 16-4M6 24h20'],
   ['Shape','Each piece is formed by hand, then left to firm up to leather-hard.','M10 24c-2-6-2-10 2-14h8c4 4 4 8 2 14z'],
@@ -258,7 +271,22 @@ const STEPS=[
 ];
 document.getElementById('route').innerHTML=STEPS.map(([t,d,p])=>`<li><span class="dot"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>${t}</h3><p>${d}</p></li>`).join('');
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('note').textContent='Preview only: once the site is live, this form will send the message to Sabrina by email.'});
-const draw=()=>{drawShelf();drawCards()};
+renderGrid();
+if(SHOP_API){
+  fetch(SHOP_API+'/items').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{ITEMS=j.items.map((it,i)=>({id:it.id,n:it.name,d:it.description,c:it.price,sold:it.sold,img:it.image,k:KEYS[i%KEYS.length],g:GLZ[i%GLZ.length],sp:i%2}));renderGrid()}).catch(()=>{ITEMS=[];renderGrid()});
+  grid.addEventListener('click',async e=>{
+    const b=e.target.closest('.buy');if(!b)return;
+    b.disabled=true;b.textContent='Opening checkout…';
+    try{
+      const r=await fetch(SHOP_API+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.id})});
+      const j=await r.json();
+      if(!r.ok){b.textContent=r.status===409||r.status===404?'Just sold':'Try again';b.disabled=r.status===409||r.status===404;return}
+      location.href=j.url;
+    }catch{b.disabled=false;b.textContent='Try again'}
+  });
+}
+if(new URLSearchParams(location.search).has('thanks'))document.getElementById('shopnote').textContent='Thank you! Your order is in, and Square has emailed your receipt.';
+const draw=()=>{drawShelf();if(ITEMS&&ITEMS.length)drawCards()};
 const ro=new ResizeObserver(draw);ro.observe(shelfEl);ro.observe(grid);
 const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
