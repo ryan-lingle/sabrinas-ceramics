@@ -45,8 +45,9 @@ nav ul a:hover,nav ul a:focus-visible{border-color:var(--ink)}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn:hover{transform:translateY(-1px)}
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.shelf{position:relative;height:clamp(250px,30vw,380px);margin-top:clamp(20px,3vw,40px)}
-.shelf svg,.pot svg{position:absolute;inset:0;width:100%;height:100%}
+.heroshots{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:clamp(10px,2vw,24px);align-items:end;margin-top:clamp(24px,3vw,44px);padding-inline:max(5vw,16px)}
+.heroshots img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0}
+.pot svg{position:absolute;inset:0;width:100%;height:100%}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,36px)}
 .head h2{font-size:clamp(34px,4.4vw,52px)}
 .head p{margin:8px 0 0;color:var(--soft);max-width:46ch}
@@ -136,7 +137,11 @@ footer .brand span.m{width:34px;height:34px}
       </div>
     </div>
   </div>
-  <div class="shelf" id="shelf" role="img" aria-label="A shelf of handmade pots dipped in glaze"></div>
+  <div class="heroshots wrap">
+    <img src="photos/p0039.jpg" alt="A vase with pink clay roses beside two brass candlesticks" width="1200" height="1600">
+    <img src="photos/p0024.jpg" alt="A cream pitcher, vase and ring dish on a wooden table with lace" width="1200" height="1600">
+    <img src="photos/p0027.jpg" alt="White bowls with a raised floral pattern" width="1200" height="1600">
+  </div>
 </header>
 
 <section class="band" id="shop">
@@ -227,22 +232,8 @@ const pot=(key,cx,base,s,glaze,ink,sw,speck)=>{
   if(v.lid){o+=`<path d="M${cx-r0-4*s} ${top}Q${cx} ${top-22*s} ${cx+r0+4*s} ${top}Z" fill="${glaze}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/><circle cx="${cx}" cy="${top-16*s}" r="${6*s}" fill="${glaze}" stroke="${ink}" stroke-width="${sw}"/>`}
   return o;
 };
-const shelfEl=document.getElementById('shelf');
-const SHELF=[['tall','celadon',0],['mug','blue',1],['bowl','honey',0],['bud','iron',1],['jar','white',1],['cup','black',0],['mug','celadon',1],['bud','blue',0]];
-const drawShelf=()=>{
-  const W=shelfEl.clientWidth,H=shelfEl.clientHeight,ink=css('--ink'),base=H-34;
-  const n=W<520?4:W<900?6:8,items=SHELF.slice(0,n);
-  const gap=W<520?18:34,pad=Math.max(16,W*.05);
-  const widths=items.map(([k])=>{const v=P[k];return Math.max(...v.pts.map(p=>p[0]))*2+(v.handle?34:0)});
-  const tallest=Math.max(...items.map(([k])=>P[k].h+(P[k].lid?22:0)));
-  const s=Math.min((H-60)/tallest,(W-pad*2-gap*(n-1))/widths.reduce((a,b)=>a+b,0));
-  const used=widths.reduce((a,b)=>a+b*s,0)+gap*(n-1);let x=(W-used)/2;seed=7;uid=0;
-  let o=`<rect x="0" y="${base}" width="${W}" height="12" fill="${css('--clay')}"/><line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="${ink}" stroke-width="2.5"/><line x1="0" y1="${base+12}" x2="${W}" y2="${base+12}" stroke="${ink}" stroke-width="2.5"/>`;
-  items.forEach(([k,g,sp],i)=>{const w=widths[i]*s,cx=x+(P[k].handle?(w-34*s)/2:w/2);o+=pot(k,cx,base,s,G[g],ink,2.5,sp);x+=w+gap});
-  shelfEl.innerHTML=`<svg xmlns="${NS}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${o}</svg>`;
-};
 // Address of the shop function that reads Sabrina's Square items. Empty shows the stand-in pieces.
-const SHOP_API='';
+const SHOP_API=location.hostname==='localhost'?'http://localhost:8787':'';
 const STANDIN=[
   {k:'mug',g:'blue',sp:1,n:'Cobalt mug',d:'Deep blue glaze over speckled stoneware, holds about 12 oz',c:3200},
   {k:'bowl',g:'honey',sp:0,n:'Serving bowl',d:'Honey glaze that pools darker in the center',c:4800},
@@ -286,8 +277,8 @@ if(SHOP_API){
   });
 }
 if(new URLSearchParams(location.search).has('thanks'))document.getElementById('shopnote').textContent='Thank you! Your order is in, and Square has emailed your receipt.';
-const draw=()=>{drawShelf();if(ITEMS&&ITEMS.length)drawCards()};
-const ro=new ResizeObserver(draw);ro.observe(shelfEl);ro.observe(grid);
+const draw=()=>{if(ITEMS&&ITEMS.length)drawCards()};
+const ro=new ResizeObserver(draw);ro.observe(grid);
 const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 draw();
