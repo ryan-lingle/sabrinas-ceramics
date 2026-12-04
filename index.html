@@ -87,18 +87,18 @@ footer a{padding:12px 0;display:inline-block}
   </div>
 
   <div class="lead">
-    <h1>Soft whites, clay roses and a little lace.</h1>
-    <p>Handmade pottery by Sabrina Woodford in Martinsville, Indiana. Each piece is made once.</p>
-    <a class="btn" href="#shop">Shop the pieces</a>
+    <h1>Handmade pottery by Sabrina Woodford</h1>
+    <p>Pitchers, vases, mugs and bowls. Each piece is one of a kind.</p>
+    <a class="btn" href="#shop">Shop</a>
   </div>
 
   <div class="rule" id="shop"><h2 class="caps">Available now</h2></div>
-  <p class="note" id="shopnote" aria-live="polite">Every piece is one of a kind. When it's gone, it's gone.</p>
+  <p class="note" id="shopnote" aria-live="polite">Each piece is one of a kind.</p>
   <div class="grid" id="grid"><p class="empty">Loading the shop…</p></div>
 
   <section class="about" id="about">
     <h2 class="caps">Meet Sabrina</h2>
-    <p>Sabrina Woodford makes every piece herself, from a lump of raw clay to the final firing. No two come out of the kiln quite alike.</p>
+    <p>Sabrina Woodford makes every piece by hand in Martinsville, Indiana.</p>
   </section>
 </div>
 
@@ -114,7 +114,7 @@ const grid=document.getElementById('grid');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=c=>'$'+(c%100?(c/100).toFixed(2):c/100);
 const render=items=>{
-  if(!items.length){grid.innerHTML='<p class="empty">New pieces are on the way. Check back soon.</p>';return}
+  if(!items.length){grid.innerHTML='<p class="empty">Nothing is listed right now. Check back soon.</p>';return}
   grid.innerHTML=items.map(it=>`<article class="card"><div class="photo">${it.image?`<img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy">`:''}</div><h3>${esc(it.name)}</h3><p class="desc">${esc(it.description||'')}</p><div class="price">${it.sold?'<span class="sold">Sold</span>':money(it.price)}</div>${it.sold?'':`<button class="buy" type="button" data-id="${esc(it.id)}">Buy</button>`}</article>`).join('');
 };
 fetch(SHOP_API+'/items').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>render(j.items)).catch(()=>{grid.innerHTML='<p class="empty">The shop is having trouble loading. Please try again in a moment.</p>'});
