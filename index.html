@@ -4,285 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sabrina's Ceramics</title>
-<meta name="description" content="Handmade pottery by Sabrina Woodford. Mugs, bowls and vases, each one made by hand.">
+<meta name="description" content="Handmade pottery by Sabrina Woodford in Martinsville, Indiana. Each piece is made once.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a small craft business's own website, warm and quiet
-   IDEA a potter's shelf: everything drawn in the same single line as her monogram, pots dipped in glaze with raw clay feet
-   PICTURE a full-width shelf of line-drawn pots under the name; each shop card gets its own drawn piece
-   COLOUR sand ground from her logo, near-black ink, terracotta clay field, cobalt glaze accent
-   TYPE Josefin Sans (geometric, echoes the monogram) + Figtree
-   LAYOUT laptop: name left, intro and buttons right, shelf full width below; phone: name, shelf, then intro */
-:root{color-scheme:light dark;--bg:light-dark(#e4d5bf,#1c1815);--paper:light-dark(#f2eadd,#26211c);--ink:light-dark(#1b1a18,#eee5d7);--soft:light-dark(#5b5147,#b9ad9c);--line:light-dark(#c9b79d,#3d352d);--clay:light-dark(#a9583a,#8a4529);--onclay:#fbf3ea;--blue:light-dark(#2b4a8b,#8fa9e0);--shadow:light-dark(rgba(27,26,24,.13),rgba(0,0,0,.35))}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#fbf9f5;--ink:#4a3f37;--rose:#8f4d57;--line:#d9cfc3;--tint:#efe9e0}
 *{box-sizing:border-box;min-width:0}
-img{max-width:100%}
-[hidden]:not([hidden=until-found i]){display:none!important}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
-h1,h2,h3{font-family:"Josefin Sans",Figtree,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
 a{color:inherit}
-.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.draft{background:var(--ink);color:var(--bg);font-size:14px;padding:8px max(5vw,16px);text-align:center}
-.mono{width:100%;height:100%;display:block}
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Josefin Sans",sans-serif;font-weight:600;font-size:19px}
-.brand span.m{width:40px;height:40px}
-nav ul{display:flex;gap:clamp(14px,2.4vw,30px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav ul a{text-decoration:none;font-weight:500;padding:8px 0;border-bottom:2px solid transparent}
-nav ul a:hover,nav ul a:focus-visible{border-color:var(--ink)}
-.hero{padding-block:clamp(12px,2vw,28px) 0}
-.herotop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
-.name{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px)}
-.name .m{flex:0 0 auto;width:clamp(84px,10vw,132px);height:clamp(84px,10vw,132px)}
-.name h1{font-size:clamp(44px,6.4vw,84px)}
-.intro p{margin:0 0 20px;font-size:19px;color:var(--soft);max-width:34ch}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Figtree,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.heroshots{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:clamp(10px,2vw,24px);align-items:end;margin-top:clamp(24px,3vw,44px);padding-inline:max(5vw,16px)}
-.heroshots img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0}
-.pot svg{position:absolute;inset:0;width:100%;height:100%}
-.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,36px)}
-.head h2{font-size:clamp(34px,4.4vw,52px)}
-.head p{margin:8px 0 0;color:var(--soft);max-width:46ch}
-#shop{background:var(--paper)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-.card{background:var(--bg);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.pot{position:relative;height:230px}
-.card .info{padding:16px 18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
-.card h3{font-size:22px}
-.card .price{font-weight:600;font-size:18px;white-space:nowrap}
-.card .glz{grid-column:1/-1;color:var(--soft);font-size:15px}
-.card .sold{color:var(--clay);font-weight:600}
-.pot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card .buy{grid-column:1/-1;justify-self:start;margin-top:12px;min-height:44px}
-.card .buy:disabled{opacity:.6;cursor:default;transform:none}
-.grid .empty{grid-column:1/-1;margin:0;color:var(--soft)}
-#about{background:var(--clay);color:var(--onclay)}
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
-.about .m{width:min(100%,340px);aspect-ratio:1;margin-inline:auto;color:var(--onclay)}
-.about h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:18px}
-.about p{margin:0 0 14px;font-size:18px;max-width:58ch}
-.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;position:relative}
-.route::before{content:"";position:absolute;left:0;right:0;top:27px;border-top:2px solid var(--ink)}
-.route li{position:relative}
-.route .dot{width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);display:grid;place-items:center;margin-bottom:14px}
-.route .dot svg{width:30px;height:30px}
-.route li:last-child .dot{background:var(--blue);border-color:var(--blue);color:var(--paper)}
-.route h3{font-size:21px;margin-bottom:6px}
-.route p{margin:0;color:var(--soft);font-size:15px}
-#contact{background:var(--ink);color:var(--bg)}
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
-.contact h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
-.contact p{margin:0 0 22px;color:color-mix(in srgb,var(--bg) 78%,transparent);max-width:40ch}
-.contact .btn{border-color:var(--bg);color:var(--bg)}
-form{display:grid;gap:14px}
-label{display:grid;gap:6px;font-weight:500;font-size:15px}
-input,textarea{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--bg) 45%,transparent);background:transparent;color:var(--bg)}
-input:focus,textarea:focus{outline:2px solid var(--bg);outline-offset:1px}
-textarea{min-height:120px;resize:vertical}
-form .btn{background:var(--bg);color:var(--ink);justify-self:start}
-.note{font-size:15px;min-height:1.4em;margin:0}
-footer{background:var(--ink);color:var(--bg);border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent);padding-block:24px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:15px}
-footer .brand span.m{width:34px;height:34px}
-@media(max-width:900px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}.route::before{display:none}}
-@media(max-width:820px){.herotop{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about,.contact{grid-template-columns:minmax(0,1fr)}.about .m{width:180px}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}.route li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px}.route .dot{grid-row:span 2;margin:0}nav ul{gap:16px}.intro{order:2}}
-@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+a:hover{color:var(--rose)}
+h1,h2,h3{margin:0;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 96px}
+.caps{letter-spacing:.2em;text-transform:uppercase}
+header{text-align:center}
+.wordmark{display:inline-block;text-decoration:none;font:clamp(24px,3.2vw,40px)/1.2 "Tenor Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 36px;margin-top:8px;font-size:13px}
+nav a{text-decoration:none;padding:12px 0}
+.mosaic{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin-top:20px}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic>img{height:clamp(420px,56vw,720px)}
+.mosaic>div{display:grid;grid-template-rows:1fr 1fr;gap:12px;height:clamp(420px,56vw,720px)}
+.lead{text-align:center;padding-top:clamp(40px,5vw,64px)}
+.lead h1{margin:0 auto 16px;max-width:20ch;font:clamp(30px,4.1vw,52px)/1.15 "Tenor Sans",sans-serif}
+.lead p{margin:0 auto 26px;max-width:46ch;font-weight:300;font-size:19px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 36px;background:var(--rose);color:var(--bg);text-decoration:none;font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.btn:hover{color:var(--bg);opacity:.9}
+.rule{display:flex;align-items:center;gap:24px;margin:clamp(64px,8vw,96px) 0 32px}
+.rule::before,.rule::after{content:"";flex:1;border-top:1px solid var(--line)}
+.rule h2{font:22px "Tenor Sans",sans-serif}
+.note{text-align:center;margin:-12px 0 28px;font-weight:300}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
+.card{text-align:center}
+.card .photo{aspect-ratio:3/4;background:var(--tint)}
+.card .photo img{width:100%;height:100%;object-fit:cover}
+.card h3{margin-top:14px;font-size:15px;letter-spacing:.16em;text-transform:uppercase}
+.card .desc{margin:4px auto 0;max-width:30ch;font-weight:300;font-size:15px;line-height:1.5}
+.card .price{margin-top:4px;font-weight:300}
+.card .sold{color:var(--rose);font-weight:500}
+.buy{min-height:44px;padding:0 8px;border:0;border-bottom:1px solid var(--rose);background:none;color:var(--rose);font:500 13px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.buy:disabled{opacity:.6;cursor:default}
+.grid .empty{grid-column:1/-1;text-align:center;margin:0;font-weight:300}
+.about{margin:clamp(72px,8vw,104px) auto 0;max-width:680px;text-align:center}
+.about h2{margin-bottom:16px;font:22px "Tenor Sans",sans-serif}
+.about p{margin:0;font-weight:300;font-size:21px}
+footer{border-top:1px solid var(--line);padding:26px 5%;text-align:center;font-size:13px}
+footer a{padding:12px 0;display:inline-block}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  .mosaic{grid-template-columns:1fr 1fr}
+  .mosaic>img:first-child{grid-column:1/-1;height:min(118vw,520px)}
+  .mosaic>div{display:contents}
+  .mosaic>div img{height:44vw}
+  .mosaic>img:last-child{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+  .card .desc{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mono" viewBox="345 115 765 765">
-    <g fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M1086 316A178 180 0 0 0 908 136H546A180 180 0 0 0 546 496H908A180 180 0 0 1 908 856H546A180 180 0 0 1 366 676"/>
-      <path d="M557 676V316H828A90 90 0 0 1 828 496A90 90 0 0 1 828 676H557"/>
-      <path d="M557 316L736 588V316"/>
-    </g>
-  </symbol>
-</svg>
-
-
-<header class="band hero" id="top">
-  <div class="wrap">
-    <nav aria-label="Main">
-      <a class="brand" href="#top"><span class="m"><svg class="mono" role="img" aria-label="Sabrina's Ceramics monogram"><use href="#mono"/></svg></span>Sabrina's Ceramics</a>
-      <ul>
-        <li><a href="#shop">Shop</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#process">Process</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+<body id="top">
+<div class="wrap">
+  <header>
+    <a class="wordmark" href="#top">Sabrina's Ceramics</a>
+    <nav aria-label="Main" class="caps">
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <div class="herotop">
-      <div class="name">
-        <span class="m"><svg class="mono" aria-hidden="true"><use href="#mono"/></svg></span>
-        <h1>Sabrina's<br>Ceramics</h1>
-      </div>
-      <div class="intro">
-        <p>Handmade pottery by Sabrina Woodford. Mugs, bowls and vases, each one made by hand.</p>
-        <div class="btns">
-          <a class="btn solid" href="#shop">Shop the pieces</a>
-          <a class="btn" href="#about">Meet Sabrina</a>
-        </div>
-      </div>
+  </header>
+
+  <div class="mosaic">
+    <img src="photos/p0041.jpg" alt="Planters and a vase covered in pink clay roses on a lace tablecloth" width="1200" height="1600">
+    <div>
+      <img src="photos/p0027.jpg" alt="White bowls with a raised floral pattern on a wooden table" width="1200" height="1600" style="object-position:center 62%">
+      <img src="photos/p0030.jpg" alt="Two white lidded jars with raised scrollwork" width="1200" height="1600" style="object-position:center 55%">
     </div>
-  </div>
-  <div class="heroshots wrap">
     <img src="photos/p0039.jpg" alt="A vase with pink clay roses beside two brass candlesticks" width="1200" height="1600">
-    <img src="photos/p0024.jpg" alt="A cream pitcher, vase and ring dish on a wooden table with lace" width="1200" height="1600">
-    <img src="photos/p0027.jpg" alt="White bowls with a raised floral pattern" width="1200" height="1600">
   </div>
-</header>
 
-<section class="band" id="shop">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <h2>In the shop</h2>
-        <p id="shopnote">Every piece is one of a kind. When it's gone, it's gone.</p>
-      </div>
-    </div>
-    <div class="grid" id="grid"></div>
+  <div class="lead">
+    <h1>Soft whites, clay roses and a little lace.</h1>
+    <p>Handmade pottery by Sabrina Woodford in Martinsville, Indiana. Each piece is made once.</p>
+    <a class="btn" href="#shop">Shop the pieces</a>
   </div>
-</section>
 
-<section class="band" id="about">
-  <div class="wrap about">
-    <span class="m"><svg class="mono" aria-hidden="true"><use href="#mono"/></svg></span>
-    <div>
-      <h2>Meet Sabrina</h2>
-      <p>Sabrina Woodford makes every piece herself, one at a time, from a lump of raw clay to the final firing.</p>
-      <p>No two come out of the kiln quite alike. Glaze pools in the curves, thins over the edges and shifts with the heat, so each mug and bowl carries its own small marks of how it was made.</p>
-    </div>
-  </div>
-</section>
+  <div class="rule" id="shop"><h2 class="caps">Available now</h2></div>
+  <p class="note" id="shopnote" aria-live="polite">Every piece is one of a kind. When it's gone, it's gone.</p>
+  <div class="grid" id="grid"><p class="empty">Loading the shop…</p></div>
 
-<section class="band" id="process">
-  <div class="wrap">
-    <div class="head"><div><h2>From clay to your table</h2><p>Each piece goes through the kiln twice before it's ready.</p></div></div>
-    <ol class="route" id="route"></ol>
-  </div>
-</section>
+  <section class="about" id="about">
+    <h2 class="caps">Meet Sabrina</h2>
+    <p>Sabrina Woodford makes every piece herself, from a lump of raw clay to the final firing. No two come out of the kiln quite alike.</p>
+  </section>
+</div>
 
-<section class="band" id="contact">
-  <div class="wrap contact">
-    <div>
-      <h2>Questions about a piece?</h2>
-      <p>Send Sabrina a note about a piece, a gift or an order and she'll write back.</p>
-      <a class="btn" href="#shop">Browse the shop</a>
-    </div>
-    <form id="form">
-      <label for="cname">Name<input id="cname" name="name" autocomplete="name" required></label>
-      <label for="cemail">Email<input id="cemail" name="email" type="email" autocomplete="email" required></label>
-      <label for="cmsg">Message<textarea id="cmsg" name="message" required></textarea></label>
-      <button class="btn" type="submit">Send message</button>
-      <p class="note" id="note" aria-live="polite"></p>
-    </form>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap band" style="padding-block:0">
-    <a class="brand" href="#top"><span class="m"><svg class="mono" aria-hidden="true"><use href="#mono"/></svg></span>Sabrina's Ceramics</a>
-    <span>Handmade pottery · © 2026</span>
-  </div>
+<footer class="caps" id="contact">
+  Sabrina's Ceramics · Martinsville, Indiana · <a href="mailto:sabrinasceramics@aol.com">Email Sabrina</a>
 </footer>
 
 <script>
 {
-const NS='http://www.w3.org/2000/svg';
-const P={
-  mug:{h:118,pts:[[38,0],[38.5,10],[39,60],[38,98],[34,112],[31,118]],handle:true},
-  bowl:{h:64,pts:[[72,0],[70,12],[62,32],[46,50],[26,58],[23,64]]},
-  bud:{h:150,pts:[[11,0],[10,8],[9,26],[18,48],[38,80],[44,104],[40,128],[28,144],[24,150]]},
-  jar:{h:124,pts:[[25,0],[30,8],[44,30],[50,60],[46,94],[34,116],[29,124]],lid:true},
-  tall:{h:176,pts:[[30,0],[25,12],[22,48],[25,104],[31,150],[30,168],[25,176]]},
-  cup:{h:92,pts:[[33,0],[33,10],[31,50],[28,80],[24,88],[22,92]]}
-};
-const G={blue:'#2b4a8b',celadon:'#8fae9b',honey:'#c88a35',white:'#efe7da',iron:'#8a3a28',black:'#2a2826'};
-const CLAY='#d4ad86';
-const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const smooth=p=>{let d='';for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;const c1=[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6],c2=[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6];d+=`C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`}return d};
-let uid=0;
-const pot=(key,cx,base,s,glaze,ink,sw,speck)=>{
-  const v=P[key],top=base-v.h*s,id='c'+(uid++);
-  const R=v.pts.map(([r,y])=>[cx+r*s,top+y*s]),L=v.pts.map(([r,y])=>[cx-r*s,top+y*s]).reverse();
-  const body=`M${R[0][0]} ${R[0][1]}${smooth(R)}L${L[0][0]} ${L[0][1]}${smooth(L)}Z`;
-  const maxR=Math.max(...v.pts.map(p=>p[0]))*s,dip=top+v.h*s*(key==='bowl'?.78:.72);
-  const r0=v.pts[0][0]*s,ry=Math.max(2,r0*.17);
-  let o=`<ellipse cx="${cx}" cy="${base+2}" rx="${maxR*1.05}" ry="${Math.max(3,maxR*.12)}" fill="${css('--shadow')}"/>`;
-  if(v.handle){const x=cx+38*s,y1=top+20*s,y2=top+80*s,b=30*s;o+=`<path d="M${x} ${y1}C${x+b} ${y1} ${x+b} ${y2} ${x-2*s} ${y2}" fill="none" stroke="${ink}" stroke-width="${9*s+sw*2}" stroke-linecap="round"/><path d="M${x} ${y1}C${x+b} ${y1} ${x+b} ${y2} ${x-2*s} ${y2}" fill="none" stroke="${glaze}" stroke-width="${9*s}" stroke-linecap="round"/>`}
-  o+=`<clipPath id="${id}"><path d="M${cx-maxR-20} ${top-20}H${cx+maxR+20}V${dip}Q${cx+maxR/2} ${dip+9*s} ${cx} ${dip}T${cx-maxR-20} ${dip}Z"/></clipPath>`;
-  o+=`<path d="${body}" fill="${CLAY}"/><path d="${body}" fill="${glaze}" clip-path="url(#${id})"/>`;
-  if(speck){for(let i=0;i<22;i++){const t=rnd(),y=top+v.h*s*(.12+t*.8),row=v.pts.reduce((a,p)=>Math.abs(top+p[1]*s-y)<Math.abs(top+a[1]*s-y)?p:a);const x=cx+(rnd()*2-1)*row[0]*s*.82;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.6+rnd()*1.1)*Math.max(1,s)}" fill="${ink}" opacity=".55"/>`}}
-  o+=`<path d="M${cx-maxR*.55} ${top+v.h*s*.18}Q${cx-maxR*.7} ${top+v.h*s*.45} ${cx-maxR*.5} ${top+v.h*s*.62}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="${Math.max(2,4*s)}" stroke-linecap="round"/>`;
-  o+=`<path d="${body}" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-  o+=`<ellipse cx="${cx}" cy="${top}" rx="${r0}" ry="${ry}" fill="${glaze}" stroke="${ink}" stroke-width="${sw}"/><ellipse cx="${cx}" cy="${top+ry*.25}" rx="${r0*.82}" ry="${ry*.62}" fill="${ink}" opacity=".22"/>`;
-  if(v.lid){o+=`<path d="M${cx-r0-4*s} ${top}Q${cx} ${top-22*s} ${cx+r0+4*s} ${top}Z" fill="${glaze}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/><circle cx="${cx}" cy="${top-16*s}" r="${6*s}" fill="${glaze}" stroke="${ink}" stroke-width="${sw}"/>`}
-  return o;
-};
-// Address of the shop function that reads Sabrina's Square items. Empty shows the stand-in pieces.
+// The shop function reads Sabrina's Square items; Square is where items, photos and stock live.
 const SHOP_API=location.hostname==='localhost'?'http://localhost:8787':'https://sabrinas-ceramics-shop.ryan-lingle.workers.dev';
-const STANDIN=[
-  {k:'mug',g:'blue',sp:1,n:'Cobalt mug',d:'Deep blue glaze over speckled stoneware, holds about 12 oz',c:3200},
-  {k:'bowl',g:'honey',sp:0,n:'Serving bowl',d:'Honey glaze that pools darker in the center',c:4800},
-  {k:'bud',g:'celadon',sp:0,n:'Bud vase',d:'Soft celadon green, sized for a few stems',c:2800},
-  {k:'jar',g:'white',sp:1,n:'Lidded jar',d:'Satin white with an unglazed foot',c:5400,sold:1},
-  {k:'tall',g:'iron',sp:0,n:'Tall vase',d:'Iron red that breaks to brown on the edges',c:6400},
-  {k:'cup',g:'black',sp:1,n:'Tumbler',d:'Matte black, no handle, fits in one hand',c:2400}
-];
-let ITEMS=SHOP_API?null:STANDIN;
-const KEYS=Object.keys(P),GLZ=Object.keys(G);
+const grid=document.getElementById('grid');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=c=>'$'+(c%100?(c/100).toFixed(2):c/100);
-const grid=document.getElementById('grid');
-const renderGrid=()=>{
-  if(!ITEMS||!ITEMS.length){grid.innerHTML=`<p class="empty">${ITEMS?'New pieces are on the way. Check back soon.':'Loading the shop…'}</p>`;return}
-  grid.innerHTML=ITEMS.map((it,i)=>`<article class="card"><div class="pot" data-i="${i}">${it.img?`<img src="${esc(it.img)}" alt="${esc(it.n)}" loading="lazy">`:''}</div><div class="info"><h3>${esc(it.n)}</h3><span class="price">${it.sold?'<span class="sold">Sold</span>':money(it.c)}</span><span class="glz">${esc(it.d||'')}</span>${it.id&&!it.sold?`<button class="btn solid buy" type="button" data-id="${esc(it.id)}">Buy</button>`:''}</div></article>`).join('');
-  drawCards();
+const render=items=>{
+  if(!items.length){grid.innerHTML='<p class="empty">New pieces are on the way. Check back soon.</p>';return}
+  grid.innerHTML=items.map(it=>`<article class="card"><div class="photo">${it.image?`<img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy">`:''}</div><h3>${esc(it.name)}</h3><p class="desc">${esc(it.description||'')}</p><div class="price">${it.sold?'<span class="sold">Sold</span>':money(it.price)}</div>${it.sold?'':`<button class="buy" type="button" data-id="${esc(it.id)}">Buy</button>`}</article>`).join('');
 };
-const drawCards=()=>{const ink=css('--ink');grid.querySelectorAll('.pot').forEach(el=>{const it=ITEMS[+el.dataset.i];if(it.img)return;const v=P[it.k],W=el.clientWidth,H=el.clientHeight,base=H-30;const w=Math.max(...v.pts.map(p=>p[0]))*2+(v.handle?34:0);const s=Math.min((H-64)/(v.h+(v.lid?22:0)),(W-60)/w,1.4);seed=11+ +el.dataset.i;const cx=W/2-(v.handle?17*s:0);el.innerHTML=`<svg xmlns="${NS}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="${W*.18}" y1="${base}" x2="${W*.82}" y2="${base}" stroke="${css('--line')}" stroke-width="2"/>${pot(it.k,cx,base,s,G[it.g],ink,2.5,it.sp)}</svg>`})};
-const STEPS=[
-  ['Wedge','Clay is kneaded by hand to push out air bubbles that could crack in the kiln.','M8 22c4-10 12-12 16-4M6 24h20'],
-  ['Shape','Each piece is formed by hand, then left to firm up to leather-hard.','M10 24c-2-6-2-10 2-14h8c4 4 4 8 2 14z'],
-  ['Trim','The foot is carved and edges smoothed before it dries all the way.','M6 24h20M12 24c0-4 2-6 4-6s4 2 4 6M22 8l-6 8'],
-  ['Bisque fire','A first, slower firing turns raw clay into hard, porous bisque.','M8 26V12l8-6 8 6v14zM13 26v-6h6v6'],
-  ['Glaze fire','Glaze goes on, and a second, hotter firing melts it into glass.','M16 6c4 6 6 9 6 13a6 6 0 0 1-12 0c0-4 2-7 6-13z']
-];
-document.getElementById('route').innerHTML=STEPS.map(([t,d,p])=>`<li><span class="dot"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>${t}</h3><p>${d}</p></li>`).join('');
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('note').textContent='Preview only: once the site is live, this form will send the message to Sabrina by email.'});
-renderGrid();
-if(SHOP_API){
-  fetch(SHOP_API+'/items').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{ITEMS=j.items.map((it,i)=>({id:it.id,n:it.name,d:it.description,c:it.price,sold:it.sold,img:it.image,k:KEYS[i%KEYS.length],g:GLZ[i%GLZ.length],sp:i%2}));renderGrid()}).catch(()=>{ITEMS=[];renderGrid()});
-  grid.addEventListener('click',async e=>{
-    const b=e.target.closest('.buy');if(!b)return;
-    b.disabled=true;b.textContent='Opening checkout…';
-    try{
-      const r=await fetch(SHOP_API+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.id})});
-      const j=await r.json();
-      if(!r.ok){b.textContent=r.status===409||r.status===404?'Just sold':'Try again';b.disabled=r.status===409||r.status===404;return}
-      location.href=j.url;
-    }catch{b.disabled=false;b.textContent='Try again'}
-  });
-}
+fetch(SHOP_API+'/items').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>render(j.items)).catch(()=>{grid.innerHTML='<p class="empty">The shop is having trouble loading. Please try again in a moment.</p>'});
+grid.addEventListener('click',async e=>{
+  const b=e.target.closest('.buy');if(!b)return;
+  b.disabled=true;b.textContent='Opening checkout…';
+  try{
+    const r=await fetch(SHOP_API+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.id})});
+    const j=await r.json();
+    if(!r.ok){const gone=r.status===409||r.status===404;b.textContent=gone?'Just sold':'Try again';b.disabled=gone;return}
+    location.href=j.url;
+  }catch{b.disabled=false;b.textContent='Try again'}
+});
 if(new URLSearchParams(location.search).has('thanks'))document.getElementById('shopnote').textContent='Thank you! Your order is in, and Square has emailed your receipt.';
-const draw=()=>{if(ITEMS&&ITEMS.length)drawCards()};
-const ro=new ResizeObserver(draw);ro.observe(grid);
-const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
-draw();
 }
 </script>
-
 </body>
 </html>
