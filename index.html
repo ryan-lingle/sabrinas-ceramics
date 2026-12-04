@@ -26,7 +26,8 @@ nav a{text-decoration:none;padding:12px 0}
 .mosaic{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin-top:20px}
 .mosaic img{width:100%;height:100%;object-fit:cover}
 .mosaic>img{height:clamp(420px,56vw,720px)}
-.mosaic>div{display:grid;grid-template-rows:1fr 1fr;gap:12px;height:clamp(420px,56vw,720px)}
+.mosaic>div{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px;height:clamp(420px,56vw,720px);overflow:hidden}
+.mosaic>div img{min-height:0}
 .lead{text-align:center;padding-top:clamp(40px,5vw,64px)}
 .lead h1{margin:0 auto 16px;max-width:20ch;font:clamp(30px,4.1vw,52px)/1.15 "Tenor Sans",sans-serif}
 .lead p{margin:0 auto 26px;max-width:46ch;font-weight:300;font-size:19px}
