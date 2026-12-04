@@ -36,31 +36,31 @@ nav a{text-decoration:none;padding:12px 0}
 .rule::before,.rule::after{content:"";flex:1;border-top:1px solid var(--line)}
 .rule h2{font:22px "Tenor Sans",sans-serif}
 .note{text-align:center;margin:-12px 0 28px;font-weight:300}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 28px}
+.card{flex:0 1 calc((100% - 56px)/3)}
 .card{text-align:center}
 .card .photo{aspect-ratio:3/4;background:var(--tint)}
 .card .photo img{width:100%;height:100%;object-fit:cover}
-.card h3{margin-top:14px;font-size:15px;letter-spacing:.16em;text-transform:uppercase}
+.card h3{margin-top:18px;font-size:17px;letter-spacing:.16em;text-transform:uppercase}
 .card .desc{margin:4px auto 0;max-width:30ch;font-weight:300;font-size:15px;line-height:1.5}
 .card .price{margin-top:4px;font-weight:300}
 .card .sold{color:var(--rose);font-weight:500}
 .buy{min-height:44px;padding:0 8px;border:0;border-bottom:1px solid var(--rose);background:none;color:var(--rose);font:500 13px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
 .buy:disabled{opacity:.6;cursor:default}
-.grid .empty{grid-column:1/-1;text-align:center;margin:0;font-weight:300}
+.grid .empty{flex:1 1 100%;text-align:center;margin:0;font-weight:300}
 .about{margin:clamp(72px,8vw,104px) auto 0;max-width:680px;text-align:center}
 .about h2{margin-bottom:16px;font:22px "Tenor Sans",sans-serif}
 .about p{margin:0;font-weight:300;font-size:21px}
 footer{border-top:1px solid var(--line);padding:26px 5%;text-align:center;font-size:13px}
 footer a{padding:12px 0;display:inline-block}
 :focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){
   .mosaic{grid-template-columns:1fr 1fr}
   .mosaic>img:first-child{grid-column:1/-1;height:min(118vw,520px)}
   .mosaic>div{display:contents}
   .mosaic>div img{height:44vw}
   .mosaic>img:last-child{display:none}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+  .grid{gap:28px 14px}.card{flex-basis:calc((100% - 14px)/2)}
   .card .desc{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
