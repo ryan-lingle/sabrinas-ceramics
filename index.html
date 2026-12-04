@@ -81,11 +81,10 @@ footer{border-top:1px solid var(--line);padding:26px 5%;text-align:center;font-s
 footer a{padding:12px 0;display:inline-block}
 :focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 @media(max-width:760px){
-  .mosaic{grid-template-columns:1fr 1fr}
-  .mosaic>img:first-child{grid-column:1/-1;height:min(118vw,520px)}
+  .mosaic{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .mosaic>img:first-child{grid-column:1/-1;height:auto;aspect-ratio:4/5}
   .mosaic>div{display:contents}
-  .mosaic>div img{height:44vw}
-  .mosaic>img:last-child{display:none}
+  .mosaic>div img,.mosaic>img:last-child{height:auto;aspect-ratio:3/4}
   .grid{gap:28px 14px}.card{flex-basis:calc((100% - 14px)/2)}
   .card .desc{display:none}
   .card h3{font-size:13px;letter-spacing:.12em}
