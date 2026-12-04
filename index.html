@@ -20,7 +20,9 @@ h1,h2,h3{margin:0;font-weight:400}
 .wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 96px}
 .caps{letter-spacing:.2em;text-transform:uppercase}
 header{text-align:center}
-.wordmark{display:inline-block;text-decoration:none;font:clamp(24px,3.2vw,40px)/1.2 "Tenor Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.wordmark{display:inline-block;text-decoration:none;font:clamp(20px,3.2vw,40px)/1.2 "Tenor Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.wordmark:hover{color:inherit}
+.logo{display:block;width:clamp(56px,6vw,76px);height:auto;aspect-ratio:1;margin:0 auto 14px;color:var(--rose)}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 36px;margin-top:8px;font-size:13px}
 nav a{text-decoration:none;padding:12px 0}
 .mosaic{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin-top:20px}
@@ -36,22 +38,27 @@ nav a{text-decoration:none;padding:12px 0}
 .rule{display:flex;align-items:center;gap:24px;margin:clamp(64px,8vw,96px) 0 32px}
 .rule::before,.rule::after{content:"";flex:1;border-top:1px solid var(--line)}
 .rule h2{font:22px "Tenor Sans",sans-serif}
-.note{text-align:center;margin:-12px 0 28px;font-weight:300}
+.note{text-align:center;margin:-8px 0 28px;font-size:19px}
+.note:empty{display:none}
 .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 28px}
 .card{flex:0 1 calc((100% - 56px)/3)}
 .card{text-align:center}
 .card .photo{aspect-ratio:3/4;background:var(--tint)}
 .card .photo img{width:100%;height:100%;object-fit:cover}
 .card h3{margin-top:18px;font-size:17px;letter-spacing:.16em;text-transform:uppercase}
-.card .desc{margin:4px auto 0;max-width:30ch;font-weight:300;font-size:15px;line-height:1.5}
+.card .desc{margin:6px auto 0;max-width:32ch;font-weight:300;font-size:16px;line-height:1.5}
 .card .price{margin-top:4px;font-weight:300}
 .card .sold{color:var(--rose);font-weight:500}
-.buy{min-height:44px;padding:0 8px;border:0;border-bottom:1px solid var(--rose);background:none;color:var(--rose);font:500 13px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.buy{min-height:44px;margin-top:10px;padding:0 30px;border:1px solid var(--rose);background:none;color:var(--rose);font:500 13px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.buy:hover{background:var(--rose);color:var(--bg)}
 .buy:disabled{opacity:.6;cursor:default}
+.card.is-sold .photo img{opacity:.55}
 .grid .empty{flex:1 1 100%;text-align:center;margin:0;font-weight:300}
-.about{margin:clamp(72px,8vw,104px) auto 0;max-width:680px;text-align:center}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:clamp(28px,5vw,72px);margin:clamp(72px,8vw,112px) auto 0;max-width:960px}
+.about img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .about h2{margin-bottom:16px;font:22px "Tenor Sans",sans-serif}
-.about p{margin:0;font-weight:300;font-size:21px}
+.about p{margin:0 0 22px;font-weight:300;font-size:21px}
+.about a{font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);display:inline-block;padding:12px 0}
 footer{border-top:1px solid var(--line);padding:26px 5%;text-align:center;font-size:13px}
 footer a{padding:12px 0;display:inline-block}
 :focus-visible{outline:2px solid var(--rose);outline-offset:3px}
@@ -63,6 +70,11 @@ footer a{padding:12px 0;display:inline-block}
   .mosaic>img:last-child{display:none}
   .grid{gap:28px 14px}.card{flex-basis:calc((100% - 14px)/2)}
   .card .desc{display:none}
+  .card h3{font-size:13px;letter-spacing:.12em}
+  .rule{gap:14px}.rule h2{font-size:19px}
+  .about{grid-template-columns:1fr;text-align:center}
+  .about img{max-width:320px;margin:0 auto}
+  .buy{padding:0 22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -70,7 +82,7 @@ footer a{padding:12px 0;display:inline-block}
 <body id="top">
 <div class="wrap">
   <header>
-    <a class="wordmark" href="#top">Sabrina's Ceramics</a>
+    <a class="wordmark" href="#top"><svg class="logo" viewBox="345 115 765 765" role="img" aria-label="Sabrina's Ceramics logo"><g fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M1086 316A178 180 0 0 0 908 136H546A180 180 0 0 0 546 496H908A180 180 0 0 1 908 856H546A180 180 0 0 1 366 676"/><path d="M557 676V316H828A90 90 0 0 1 828 496A90 90 0 0 1 828 676H557"/><path d="M557 316L736 588V316"/></g></svg>Sabrina's Ceramics</a>
     <nav aria-label="Main" class="caps">
       <a href="#shop">Shop</a>
       <a href="#about">About</a>
@@ -94,12 +106,16 @@ footer a{padding:12px 0;display:inline-block}
   </div>
 
   <div class="rule" id="shop"><h2 class="caps">Available now</h2></div>
-  <p class="note" id="shopnote" aria-live="polite">Each piece is one of a kind.</p>
+  <p class="note" id="shopnote" aria-live="polite"></p>
   <div class="grid" id="grid"><p class="empty">Loading the shop…</p></div>
 
   <section class="about" id="about">
-    <h2 class="caps">Meet Sabrina</h2>
-    <p>Sabrina Woodford makes every piece by hand in Martinsville, Indiana.</p>
+    <img src="photos/p0033.jpg" alt="A ceramic paint palette and water cup beside a small framed landscape painting" width="1200" height="1600">
+    <div>
+      <h2 class="caps">About Sabrina</h2>
+      <p>Sabrina Woodford makes every piece by hand in Martinsville, Indiana.</p>
+      <a href="mailto:sabrinasceramics@aol.com">Email Sabrina</a>
+    </div>
   </section>
 </div>
 
@@ -116,7 +132,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const money=c=>'$'+(c%100?(c/100).toFixed(2):c/100);
 const render=items=>{
   if(!items.length){grid.innerHTML='<p class="empty">Nothing is listed right now. Check back soon.</p>';return}
-  grid.innerHTML=items.map(it=>`<article class="card"><div class="photo">${it.image?`<img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy">`:''}</div><h3>${esc(it.name)}</h3><p class="desc">${esc(it.description||'')}</p><div class="price">${it.sold?'<span class="sold">Sold</span>':money(it.price)}</div>${it.sold?'':`<button class="buy" type="button" data-id="${esc(it.id)}">Buy</button>`}</article>`).join('');
+  grid.innerHTML=items.map(it=>`<article class="card${it.sold?' is-sold':''}"><div class="photo">${it.image?`<img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy">`:''}</div><h3>${esc(it.name)}</h3><p class="desc">${esc(it.description||'')}</p><div class="price">${it.sold?'<span class="sold">Sold</span>':money(it.price)}</div>${it.sold?'':`<button class="buy" type="button" data-id="${esc(it.id)}">Buy</button>`}</article>`).join('');
 };
 fetch(SHOP_API+'/items').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>render(j.items)).catch(()=>{grid.innerHTML='<p class="empty">The shop is having trouble loading. Please try again in a moment.</p>'});
 grid.addEventListener('click',async e=>{
